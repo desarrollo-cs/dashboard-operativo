@@ -1,0 +1,9 @@
+# Nunca versionar reportes ni datos operativos
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+data/
+reportes/
+node_modules/
+.DS_Store

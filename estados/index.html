@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Estados por agente | Coocique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>Estados por agente</h1>
+        <p>Coocique Contact Center</p>
+      </div>
+    </div>
+    <div class="file-info" id="file-info"><span>Sin reporte cargado</span></div>
+    <button class="btn-primary" data-load>CARGAR REPORTE DE ESTADOS</button>
+    <input type="file" id="file-input" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+  </header>
+
+  <section class="filters" id="filters" aria-label="Filtros globales">
+    <label class="field"><span>Departamento</span>
+      <select id="f-dept"><option value="all">Todos los departamentos</option><option>Cobro</option><option>Ventas</option><option>SAC</option><option>Admin</option></select>
+    </label>
+    <label class="field"><span>Fecha</span><select id="f-date"><option value="all">Todas las fechas</option></select></label>
+    <label class="field"><span>Desde</span><input type="date" id="f-from"></label>
+    <label class="field"><span>Hasta</span><input type="date" id="f-to"></label>
+    <label class="field wide"><span>Asesor</span><select id="f-agent"><option value="all">Todos los asesores</option></select></label>
+    <div class="field"><span>Estado</span>
+      <details class="multi" id="f-states">
+        <summary id="f-states-label">Todos los estados</summary>
+        <div class="multi-pop">
+          <div class="multi-actions"><button type="button" id="f-states-all">Todos</button><button type="button" id="f-states-none">Ninguno</button></div>
+          <div id="f-states-list"></div>
+        </div>
+      </details>
+    </div>
+    <div class="filters-end">
+      <span class="badge" id="f-badge">Sin filtros</span>
+      <button type="button" class="btn-ghost" id="f-reset">Limpiar filtros</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-page="dashboard">Dashboard general</button>
+    <button class="tab" role="tab" data-page="departamentos">Análisis por departamento</button>
+    <button class="tab" role="tab" data-page="ranking">Ranking de asesores</button>
+    <button class="tab" role="tab" data-page="asesor">Detalle por asesor</button>
+    <button class="tab" role="tab" data-page="metodologia">Metodología y calidad</button>
+    <p class="scope" id="scope-line"></p>
+  </nav>
+
+  <div class="error-banner" id="error-banner" role="alert" hidden></div>
+  <div class="loading" id="loading" hidden><div class="spinner"></div><span id="loading-msg">Procesando…</span></div>
+
+  <main>
+    <section class="page" id="page-dashboard"></section>
+    <section class="page" id="page-departamentos" hidden></section>
+    <section class="page" id="page-ranking" hidden></section>
+    <section class="page" id="page-asesor" hidden></section>
+    <section class="page" id="page-metodologia" hidden></section>
+  </main>
+
+  <div class="drop-hint" aria-hidden="true">Suelte el archivo .xlsx para cargarlo</div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/normalize.js"></script>
+  <script src="js/departments.js"></script>
+  <script src="js/dedup.js"></script>
+  <script src="js/pipeline.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/rankings.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/tables.js"></script>
+  <script src="js/views/common.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/departamentos.js"></script>
+  <script src="js/views/ranking.js"></script>
+  <script src="js/views/asesor.js"></script>
+  <script src="js/methodology.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
